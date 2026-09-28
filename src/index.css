@@ -14,20 +14,18 @@
 }
 
 /* ==========================================================================
-   Media Print Stylesheet - Resume & Clean Physical Printing
+   Media Print Stylesheet - Resume & Clean Physical Printing (Strict 1-Page Fit)
    ========================================================================== */
 @media print {
   @page {
     size: letter portrait;
-    margin: 12mm 14mm 14mm 14mm;
+    margin: 6mm 8mm 6mm 8mm;
   }
 
   /* Reset all transitions, animations, and force full opacity */
   *,
   *::before,
   *::after {
-    background: transparent !important;
-    color: #111827 !important;
     box-shadow: none !important;
     text-shadow: none !important;
     opacity: 1 !important;
@@ -42,12 +40,14 @@
   html,
   body {
     background: #ffffff !important;
-    color: #111827 !important;
-    font-size: 10pt !important;
-    line-height: 1.4 !important;
+    color: #0f172a !important;
+    font-size: 8.5pt !important;
+    line-height: 1.25 !important;
     width: 100% !important;
+    height: auto !important;
     margin: 0 !important;
     padding: 0 !important;
+    overflow: visible !important;
   }
 
   /* Hide interactive web components, navigation, floating buttons, forms, and dialog overlays */
@@ -70,66 +70,18 @@
     display: none !important;
   }
 
-  /* Structural page breaks */
+  /* Prevent 2nd page spill */
   h1, h2, h3, h4, h5, h6 {
     page-break-after: avoid !important;
     break-after: avoid !important;
-    color: #000000 !important;
+    color: #0f172a !important;
     font-weight: 700 !important;
-  }
-
-  p, ul, ol, dl {
-    orphans: 3;
-    widows: 3;
-  }
-
-  section,
-  article,
-  .break-inside-avoid,
-  .rounded-xl,
-  .rounded-2xl {
-    page-break-inside: avoid !important;
-    break-inside: avoid !important;
   }
 
   /* Layout adjustments for print */
   #main-content {
     margin: 0 !important;
     padding: 0 !important;
-  }
-
-  section {
-    padding-top: 1.25rem !important;
-    padding-bottom: 1.25rem !important;
-    border-bottom: 1px solid #e5e7eb !important;
-  }
-
-  section:last-of-type {
-    border-bottom: none !important;
-  }
-
-  /* Crisp borders on cards & badges */
-  .border,
-  .border-2,
-  .border-zinc-200,
-  .border-zinc-300,
-  .border-zinc-800 {
-    border-color: #d1d5db !important;
-    border-width: 1px !important;
-  }
-
-  /* Clean background tint for tags / badges */
-  .font-mono,
-  .rounded-full,
-  .rounded-md {
-    background-color: #f3f4f6 !important;
-    color: #1f2937 !important;
-  }
-
-  /* Links */
-  a {
-    color: #111827 !important;
-    text-decoration: none !important;
   }
 
   /* When Resume Modal is active, focus exclusively on the Resume canvas */
@@ -158,12 +110,22 @@
     border-radius: 0 !important;
     overflow: visible !important;
     margin: 0 !important;
+    background: #ffffff !important;
   }
 
   [role="dialog"] .overflow-y-auto {
     overflow: visible !important;
     max-height: none !important;
     padding: 0 !important;
+  }
+
+  .resume-single-page {
+    page-break-inside: avoid !important;
+    break-inside: avoid !important;
+    page-break-after: avoid !important;
+    break-after: avoid !important;
+    page-break-before: avoid !important;
+    break-before: avoid !important;
   }
 }
 

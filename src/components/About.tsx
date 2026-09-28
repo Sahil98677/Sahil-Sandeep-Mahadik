@@ -4,9 +4,10 @@ import {
   GraduationCap, 
   ExternalLink, 
   ShieldCheck, 
-  Network,
-  Layers,
-  Clock
+  Network, 
+  Layers, 
+  Clock,
+  FileText
 } from 'lucide-react';
 import { ProfileData, Certification, Education } from '../types';
 import { FadeInSection } from './FadeInSection';

@@ -9,7 +9,8 @@ import {
   Send, 
   Github, 
   Linkedin, 
-  Mail
+  Mail,
+  ShieldAlert
 } from 'lucide-react';
 import { ProfileData } from '../types';
 
@@ -20,6 +21,7 @@ interface NavbarProps {
   onOpenResume: () => void;
   onOpenEditProfile: () => void;
   onOpenTerminal: () => void;
+  onOpenSecurityLab?: () => void;
   activeSection: string;
 }
 
@@ -30,6 +32,7 @@ export const Navbar: React.FC<NavbarProps> = ({
   onOpenResume,
   onOpenEditProfile,
   onOpenTerminal,
+  onOpenSecurityLab,
   activeSection,
 }) => {
   const [isScrolled, setIsScrolled] = useState(false);
@@ -126,6 +129,19 @@ export const Navbar: React.FC<NavbarProps> = ({
 
         {/* Right Actions: Clean, unified button cluster */}
         <div className="hidden md:flex items-center gap-2 shrink-0">
+          {/* Security Lab Modal Launcher */}
+          {onOpenSecurityLab && (
+            <button
+              id="btn-toggle-security-lab"
+              onClick={onOpenSecurityLab}
+              title="Open Interactive Cyber Security Lab & CTF"
+              className="h-8.5 px-3 rounded-lg text-xs font-mono font-semibold text-red-700 dark:text-red-400 bg-red-500/10 hover:bg-red-500/20 dark:bg-red-500/15 dark:hover:bg-red-500/25 border border-red-500/30 flex items-center gap-1.5 transition-all shadow-2xs cursor-pointer group"
+            >
+              <ShieldAlert className="w-3.5 h-3.5 group-hover:scale-110 transition-transform text-red-600 dark:text-red-400" />
+              <span>Security Lab</span>
+            </button>
+          )}
+
           {/* Terminal CLI Mode */}
           <button
             id="btn-toggle-terminal"
@@ -153,6 +169,16 @@ export const Navbar: React.FC<NavbarProps> = ({
 
         {/* Mobile controls */}
         <div className="flex items-center gap-1.5 md:hidden">
+          {onOpenSecurityLab && (
+            <button
+              onClick={onOpenSecurityLab}
+              aria-label="Open Security Lab"
+              className="p-2 text-red-600 dark:text-red-400 bg-red-500/10 hover:bg-red-500/20 rounded-lg border border-red-500/30"
+              title="Interactive Security Lab"
+            >
+              <ShieldAlert className="w-4 h-4" />
+            </button>
+          )}
           <button
             onClick={onOpenTerminal}
             aria-label="Toggle terminal mode"
@@ -206,6 +232,18 @@ export const Navbar: React.FC<NavbarProps> = ({
                 <Linkedin className="w-4 h-4" />
                 <span>Connect on LinkedIn</span>
               </a>
+            )}
+            {onOpenSecurityLab && (
+              <button
+                onClick={() => {
+                  setMobileMenuOpen(false);
+                  onOpenSecurityLab();
+                }}
+                className="w-full py-2 px-3 text-sm text-center font-mono font-semibold text-red-600 dark:text-red-400 bg-red-500/10 hover:bg-red-500/20 dark:bg-red-500/15 rounded-lg flex items-center justify-center gap-2 border border-red-500/30"
+              >
+                <ShieldAlert className="w-4 h-4" />
+                <span>Launch Security Lab (4 Tools)</span>
+              </button>
             )}
             <button
               onClick={() => {

@@ -11,6 +11,9 @@ import { ScrollToTop } from './components/ScrollToTop';
 import { ResumeModal } from './components/ResumeModal';
 import { EditProfileModal } from './components/EditProfileModal';
 import { TerminalMode } from './components/TerminalMode';
+import { AIChatWidget } from './components/AIChatWidget';
+import { SecurityLabModal, SecurityLabTab } from './components/security-lab/SecurityLabModal';
+import { SecurityLabBanner } from './components/security-lab/SecurityLabBanner';
 import { 
   initialProfile, 
   initialProjects,
@@ -55,6 +58,8 @@ export default function App() {
   const [resumeOpen, setResumeOpen] = useState<boolean>(false);
   const [editProfileOpen, setEditProfileOpen] = useState<boolean>(false);
   const [terminalOpen, setTerminalOpen] = useState<boolean>(false);
+  const [securityLabOpen, setSecurityLabOpen] = useState<boolean>(false);
+  const [securityLabDefaultTab, setSecurityLabDefaultTab] = useState<SecurityLabTab>('api-playground');
   const [activeSection, setActiveSection] = useState<string>('hero');
 
   // Sync theme to document element
@@ -94,6 +99,13 @@ export default function App() {
     setIsDarkMode((prev) => !prev);
   };
 
+  const handleOpenSecurityLab = (tab?: SecurityLabTab) => {
+    if (tab) {
+      setSecurityLabDefaultTab(tab);
+    }
+    setSecurityLabOpen(true);
+  };
+
   const handleSaveProfile = (updated: ProfileData) => {
     setProfile(updated);
     try {
@@ -113,16 +125,19 @@ export default function App() {
         onOpenResume={() => setResumeOpen(true)}
         onOpenEditProfile={() => setEditProfileOpen(true)}
         onOpenTerminal={() => setTerminalOpen(true)}
+        onOpenSecurityLab={() => handleOpenSecurityLab()}
         activeSection={activeSection}
       />
 
       {/* Main Sections */}
       <main id="main-content">
+        {/* Core Resume Flow: 100% Uninterrupted and Contiguous */}
         <Hero
           profile={profile}
           onOpenResume={() => setResumeOpen(true)}
           onOpenTerminal={() => setTerminalOpen(true)}
           onOpenEditProfile={() => setEditProfileOpen(true)}
+          onOpenSecurityLab={() => handleOpenSecurityLab()}
         />
 
         <About
@@ -147,6 +162,9 @@ export default function App() {
         <Contact
           profile={profile}
         />
+
+        {/* Dedicated Interactive Security Lab Launchpad */}
+        <SecurityLabBanner onOpenLab={handleOpenSecurityLab} />
       </main>
 
       {/* Footer */}
@@ -179,6 +197,16 @@ export default function App() {
         education={initialEducation}
         skillCategories={initialSkillCategories}
       />
+
+      {/* Dedicated Interactive Cyber Security Operations Lab Modal */}
+      <SecurityLabModal
+        isOpen={securityLabOpen}
+        onClose={() => setSecurityLabOpen(false)}
+        defaultTab={securityLabDefaultTab}
+      />
+
+      {/* Interactive AI Portfolio Chat Widget (Gemini-powered) */}
+      <AIChatWidget profile={profile} />
 
       {/* Profile Customizer Modal */}
       <EditProfileModal

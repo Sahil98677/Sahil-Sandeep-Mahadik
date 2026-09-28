@@ -1,6 +1,5 @@
 import React, { useState } from 'react';
 import { 
-  ArrowRight, 
   FileText, 
   Copy, 
   Check, 
@@ -9,7 +8,6 @@ import {
   Mail, 
   Phone,
   MapPin,
-  Terminal,
 } from 'lucide-react';
 import { ProfileData } from '../types';
 import { FadeInSection } from './FadeInSection';
@@ -19,9 +17,10 @@ interface HeroProps {
   onOpenResume: () => void;
   onOpenTerminal?: () => void;
   onOpenEditProfile?: () => void;
+  onOpenSecurityLab?: () => void;
 }
 
-export const Hero: React.FC<HeroProps> = ({ profile, onOpenResume, onOpenTerminal, onOpenEditProfile }) => {
+export const Hero: React.FC<HeroProps> = ({ profile, onOpenResume }) => {
   const [copied, setCopied] = useState(false);
 
   const copyEmail = () => {
@@ -119,19 +118,6 @@ export const Hero: React.FC<HeroProps> = ({ profile, onOpenResume, onOpenTermina
               </>
             )}
           </button>
-
-          {/* Terminal Mode Quick Access Button */}
-          {onOpenTerminal && (
-            <button
-              onClick={onOpenTerminal}
-              id="hero-btn-terminal"
-              title="Launch Cyber Command Line Interface"
-              className="px-4 py-2.5 rounded-lg bg-emerald-500/15 hover:bg-emerald-500/25 dark:bg-emerald-950/40 dark:hover:bg-emerald-900/50 text-emerald-800 dark:text-emerald-300 font-mono font-semibold text-xs border border-emerald-600/30 dark:border-emerald-700/50 flex items-center gap-2 transition-all duration-200 hover:scale-103 cursor-pointer shadow-2xs group"
-            >
-              <Terminal className="w-4 h-4 group-hover:scale-110 transition-transform text-emerald-700 dark:text-emerald-400" />
-              <span>Terminal CLI</span>
-            </button>
-          )}
 
           {/* Connect on LinkedIn Button */}
           {profile.socialLinks.linkedin && (
