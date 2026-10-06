@@ -3,8 +3,8 @@ import { ProfileData, Project, Experience, SkillCategory, Certification, Educati
 export const initialProfile: ProfileData = {
   name: 'Sahil Sandeep Mahadik',
   title: 'Security Architect & Network Specialist',
-  subtitle: 'Security Architect at Crescent Technologies with extensive background in enterprise network engineering, VAPT, OWASP Top 10, API Security, and proactive threat detection.',
-  bio: 'Security Architect at Crescent Technologies and seasoned IT professional with a strong foundation in network monitoring, troubleshooting, and incident response. Skilled in Zero Trust architecture, enterprise routing & switching, network defense, API security, OWASP Top 10, and Vulnerability Assessment & Penetration Testing (VAPT). Passionate about SOC operations, proactive threat detection, and cybersecurity research.',
+  subtitle: 'Security Architect at Crescent Technologies and creator of the open-source Contextual Threat Modeler, specializing in enterprise network defense, Zero Trust, VAPT, and code-grounded threat modeling.',
+  bio: 'Security Architect at Crescent Technologies and creator of Contextual Threat Modeler—the first open-source AI threat modeling tool with code grounding. Seasoned IT professional with expertise in Zero Trust architecture, enterprise routing & switching, network defense, API security, OWASP Top 10, and Vulnerability Assessment & Penetration Testing (VAPT). Passionate about SOC operations, proactive threat detection, and open-source cybersecurity research.',
   location: 'Mumbai, India',
   phone: '+91 8652671098',
   dob: '31st DEC 2001',
@@ -18,13 +18,42 @@ export const initialProfile: ProfileData = {
   },
   metrics: [
     { label: 'Current Role', value: 'Security Architect', subtext: 'Crescent Technologies' },
-    { label: 'Experience', value: '2+ Yrs', subtext: 'Network & Security Architecture' },
+    { label: 'Open Source', value: 'AI Threat Modeler', subtext: 'Creator of CTM on GitHub' },
     { label: 'Certifications', value: '3', subtext: 'CEHv13 • CAPIJ • CyberSec v5.0' },
     { label: 'Academic Merit', value: '91.29%', subtext: 'Diploma in Electronics & Telecom' },
   ],
 };
 
 export const initialProjects: Project[] = [
+  {
+    id: 'contextual-threat-modeler',
+    title: 'Contextual Threat Modeler (AI Threat Modeler)',
+    tagline: 'First open-source AI threat modeling engine generating code-grounded STRIDE artifacts, DFDs, and contextual risk registries',
+    category: 'Security',
+    description: 'Engineered the first open-source AI threat modeling tool that analyzes codebases (GitHub repositories or ZIP archives) to produce STRIDE-flavored threat models, data-flow diagrams, and risk registries with concrete source file and line-number evidence.',
+    fullDescription: 'Contextual Threat Modeler (CTM) revolutionizes AppSec workflows by bridging high-level threat models with ground-truth code evidence. Unlike generic LLM prompts that hallucinate vulnerabilities, CTM employs an adversarial verification pass to eliminate ungrounded candidate threats. It assesses contextual risk by isolating environmental exposure (Internet-facing vs internal DMZ) and data sensitivity, exporting audit-ready PDF, Excel-friendly CSV, and JSON reports ready for Jira and DevSecOps pipelines.',
+    architectureDetails: [
+      'AST & Repository Ingestion: Ingests GitHub repositories or ZIP archives, building semantic dependency graphs and automated Data Flow Diagrams (DFDs).',
+      'STRIDE Threat Matrix: Maps threat vectors across Spoofing, Tampering, Repudiation, Information Disclosure, Denial of Service, and Elevation of Privilege.',
+      'Adversarial Code Grounding: Dual-pass LLM pipeline that links each candidate threat to exact source code files and line numbers, eliminating ungrounded hallucinations.',
+      'Contextual Risk Scoring: Isolates exposure factors (internal vs public endpoints) and data sensitivity to calculate realistic contextual risk ratings.',
+      'CI/CD & Reporting Pipeline: Exports executive PDF reports, CSV risk registers, and JSON payloads with full Docker containerization and multi-model support (Claude, OpenAI, DeepInfra).'
+    ],
+    keyFeatures: [
+      'Direct source code grounding with exact file paths and line number references',
+      'STRIDE methodology analysis with automated Data Flow Diagrams (DFD)',
+      'Adversarial verification pass eliminating ungrounded threat hallucinations',
+      'Contextual risk scoring evaluating exposure and data classification',
+      'Multi-format reporting (PDF, Excel CSV, and JSON) for DevSecOps pipelines',
+      'Dockerized deployment with multi-model LLM provider support (Claude, OpenAI, DeepInfra)'
+    ],
+    tags: ['AI Threat Modeling', 'STRIDE', 'AppSec', 'Python', 'Docker', 'DevSecOps', 'Data Flow Diagrams', 'Risk Registry', 'GitHub API'],
+    liveUrl: 'https://github.com/Sahil98677/Contextual-Threat-Modeler',
+    githubUrl: 'https://github.com/Sahil98677/Contextual-Threat-Modeler',
+    featured: true,
+    metrics: '1st Open-Source AI Threat Modeler with code-grounded STRIDE & line-number verification',
+    colorGradient: 'from-blue-600/20 via-indigo-600/10 to-transparent',
+  },
   {
     id: 'api-security-vapt-audit',
     title: 'API Security Testing & OWASP Top 10 Vulnerability Audit Suite',

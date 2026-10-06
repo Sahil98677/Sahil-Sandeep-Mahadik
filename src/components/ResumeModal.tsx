@@ -15,7 +15,8 @@ import {
   Wrench,
   Award,
   FileText,
-  Eye
+  Eye,
+  Code2
 } from 'lucide-react';
 import { ProfileData, Experience, Certification, Education, SkillCategory } from '../types';
 
@@ -84,6 +85,11 @@ Network Engineer, Allied Global Pvt. Ltd., Mumbai, India (Nov 2024 – Feb 2026)
 - Delivered L1/L2 incident resolution for packet loss, link flapping, circuit degradation, and hardware anomalies within strict SLAs.
 - Configured Huawei enterprise switches, VLAN segmentation, NAT, ACL security, and dynamic routing (OSPF, EIGRP, RIP).
 - Performed deep packet analysis with Wireshark to diagnose protocol anomalies and coordinated with telecom vendors for rapid line restoration.
+
+OPEN-SOURCE PROJECTS & ENGINEERING
+Contextual Threat Modeler (CTM) — github.com/Sahil98677/Contextual-Threat-Modeler
+- Engineered 1st open-source AI threat modeling tool generating code-grounded STRIDE threat models, Data Flow Diagrams (DFDs), and risk registries with concrete source file and line-number evidence.
+- Implemented adversarial verification pass, contextual exposure & data sensitivity scoring, Docker deployment, and multi-model LLM integration.
 
 EDUCATION
 B.E. Electronics and Telecommunication Engineering
@@ -398,6 +404,34 @@ Cybersecurity Program v5.0 - Credential ID TN47717
                       </li>
                     </ul>
                   </div>
+                </div>
+              </div>
+
+              {/* OPEN-SOURCE PROJECTS & CONTRIBUTIONS */}
+              <div className="space-y-1.5 print:space-y-1">
+                <h2 className="text-[11px] font-mono font-bold uppercase tracking-wider text-indigo-900 dark:text-indigo-300 pb-0.5 border-b border-zinc-200 dark:border-zinc-800 flex items-center gap-1.5 print:text-black print:border-zinc-300">
+                  <Code2 className="w-3.5 h-3.5 text-indigo-600 dark:text-indigo-400 print:hidden" />
+                  <span>OPEN-SOURCE CONTRIBUTIONS & KEY PROJECTS</span>
+                </h2>
+                <div className="p-2 rounded bg-zinc-50 dark:bg-zinc-800/40 border border-zinc-200 dark:border-zinc-800 print:border print:border-zinc-200 print:bg-transparent print:p-1.5 space-y-1">
+                  <div className="flex flex-col sm:flex-row sm:items-baseline justify-between gap-0.5">
+                    <h3 className="text-xs font-bold text-zinc-900 dark:text-zinc-100 print:text-[8.5pt] print:text-black flex items-center gap-1.5">
+                      <span>Contextual Threat Modeler (CTM)</span>
+                      <a 
+                        href="https://github.com/Sahil98677/Contextual-Threat-Modeler" 
+                        target="_blank" 
+                        rel="noreferrer" 
+                        className="text-[11px] font-mono text-indigo-600 dark:text-indigo-400 hover:underline print:text-black flex items-center gap-0.5"
+                      >
+                        <span>github.com/Sahil98677/Contextual-Threat-Modeler</span>
+                        <ExternalLink className="w-2.5 h-2.5 print:hidden" />
+                      </a>
+                    </h3>
+                    <span className="text-[10px] font-mono text-zinc-500 print:text-[7pt]">Open Source</span>
+                  </div>
+                  <p className="text-xs text-zinc-700 dark:text-zinc-300 print:text-[7.8pt] print:leading-snug print:text-zinc-800">
+                    Engineered the 1st open-source AI threat modeling tool that ingests codebases to produce STRIDE-flavored threat models, Data Flow Diagrams (DFDs), and risk registries with concrete source file and line-number evidence. Features adversarial verification passes, contextual exposure scoring, Docker deployment, and multi-model LLM integration.
+                  </p>
                 </div>
               </div>
 

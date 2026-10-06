@@ -5,7 +5,8 @@ import {
   Network, 
   Code2, 
   Layers,
-  Sparkles
+  Sparkles,
+  Github
 } from 'lucide-react';
 import { Project } from '../types';
 import { ProjectModal } from './ProjectModal';
@@ -199,6 +200,20 @@ export const Projects: React.FC<ProjectsProps> = ({ projects }) => {
                     <span>View Architecture</span>
                     <ArrowUpRight className="w-3.5 h-3.5 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-transform duration-200" />
                   </button>
+
+                  {project.githubUrl && (
+                    <a
+                      href={project.githubUrl}
+                      target="_blank"
+                      rel="noreferrer"
+                      onClick={(e) => e.stopPropagation()}
+                      className="p-1.5 rounded-lg text-zinc-600 dark:text-zinc-400 hover:text-zinc-950 dark:hover:text-white hover:bg-zinc-300/80 dark:hover:bg-zinc-800 transition-colors border border-transparent hover:border-zinc-300 dark:hover:border-zinc-700"
+                      title="Open GitHub Repository"
+                      aria-label={`Open GitHub repository for ${project.title}`}
+                    >
+                      <Github className="w-4 h-4" />
+                    </a>
+                  )}
                 </div>
               </div>
             </FadeInSection>

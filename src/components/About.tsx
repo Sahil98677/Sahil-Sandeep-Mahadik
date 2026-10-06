@@ -7,7 +7,8 @@ import {
   Network, 
   Layers, 
   Clock,
-  FileText
+  FileText,
+  Code2
 } from 'lucide-react';
 import { ProfileData, Certification, Education } from '../types';
 import { FadeInSection } from './FadeInSection';
@@ -75,6 +76,10 @@ export const About: React.FC<AboutProps> = ({
             <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-lg text-xs font-medium bg-zinc-200/80 dark:bg-zinc-900 border border-zinc-300/80 dark:border-zinc-800 text-zinc-800 dark:text-zinc-300 shadow-2xs">
               <Layers className="w-3.5 h-3.5 text-amber-500" />
               <span>VAPT & API Security</span>
+            </span>
+            <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-lg text-xs font-medium bg-zinc-200/80 dark:bg-zinc-900 border border-zinc-300/80 dark:border-zinc-800 text-zinc-800 dark:text-zinc-300 shadow-2xs">
+              <Code2 className="w-3.5 h-3.5 text-blue-500" />
+              <span>AI Threat Modeling (CTM)</span>
             </span>
           </div>
         </div>

@@ -36,18 +36,8 @@ export default function App() {
   // Profile state with local storage persistence
   const [profile, setProfile] = useState<ProfileData>(() => {
     try {
-      const saved = localStorage.getItem('sahil_portfolio_profile_v7');
+      const saved = localStorage.getItem('sahil_portfolio_profile_v8');
       if (saved) return JSON.parse(saved);
-      const v6 = localStorage.getItem('sahil_portfolio_profile_v6');
-      if (v6) {
-        const parsed = JSON.parse(v6);
-        const migrated = {
-          ...parsed,
-          avatarUrl: initialProfile.avatarUrl,
-        };
-        localStorage.setItem('sahil_portfolio_profile_v7', JSON.stringify(migrated));
-        return migrated;
-      }
       return initialProfile;
     } catch {
       return initialProfile;
@@ -109,7 +99,7 @@ export default function App() {
   const handleSaveProfile = (updated: ProfileData) => {
     setProfile(updated);
     try {
-      localStorage.setItem('sahil_portfolio_profile_v7', JSON.stringify(updated));
+      localStorage.setItem('sahil_portfolio_profile_v8', JSON.stringify(updated));
     } catch (err) {
       console.error('Failed to save profile', err);
     }

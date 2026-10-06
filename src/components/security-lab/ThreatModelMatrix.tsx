@@ -13,7 +13,9 @@ import {
   ChevronRight,
   Cpu,
   Layers,
-  ArrowRight
+  ArrowRight,
+  Github,
+  ExternalLink
 } from 'lucide-react';
 
 interface AttackScenario {
@@ -183,6 +185,28 @@ export const ThreatModelMatrix: React.FC = () => {
           <Zap className="w-3.5 h-3.5 fill-current" />
           <span>{isSimulating ? 'SIMULATING KILL-CHAIN...' : 'TRIGGER ATTACK VECTOR'}</span>
         </button>
+      </div>
+
+      {/* Sahil's Open Source Contextual Threat Modeler Project Callout */}
+      <div className="mt-4 p-3.5 rounded-xl bg-indigo-50/70 dark:bg-indigo-950/30 border border-indigo-200/80 dark:border-indigo-800/60 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+        <div className="flex items-start sm:items-center gap-2.5">
+          <span className="p-1.5 rounded-lg bg-indigo-600/10 dark:bg-indigo-400/10 text-indigo-600 dark:text-indigo-400 shrink-0">
+            <Github className="w-4 h-4" />
+          </span>
+          <p className="text-xs text-zinc-700 dark:text-zinc-300">
+            <strong className="text-zinc-900 dark:text-zinc-100 font-semibold">Sahil's Open-Source Engine:</strong>{' '}
+            <span className="text-indigo-600 dark:text-indigo-400 font-medium">Contextual Threat Modeler (CTM)</span> — 1st open-source AI threat modeler generating code-grounded STRIDE artifacts, DFDs, and risk registries.
+          </p>
+        </div>
+        <a
+          href="https://github.com/Sahil98677/Contextual-Threat-Modeler"
+          target="_blank"
+          rel="noreferrer"
+          className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-indigo-600 hover:bg-indigo-500 text-white text-xs font-medium font-mono shrink-0 transition-colors shadow-2xs"
+        >
+          <span>View on GitHub</span>
+          <ExternalLink className="w-3 h-3" />
+        </a>
       </div>
 
       {/* Attack Scenario Selector Tabs */}
