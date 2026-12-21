@@ -14,6 +14,8 @@ import { TerminalMode } from './components/TerminalMode';
 import { AIChatWidget } from './components/AIChatWidget';
 import { SecurityLabModal, SecurityLabTab } from './components/security-lab/SecurityLabModal';
 import { SecurityLabBanner } from './components/security-lab/SecurityLabBanner';
+import { MatrixBackground } from './components/MatrixBackground';
+import { RamTouchEffect } from './components/RamTouchEffect';
 import { 
   initialProfile, 
   initialProjects,
@@ -36,7 +38,7 @@ export default function App() {
   // Profile state with local storage persistence
   const [profile, setProfile] = useState<ProfileData>(() => {
     try {
-      const saved = localStorage.getItem('sahil_portfolio_profile_v8');
+      const saved = localStorage.getItem('sahil_portfolio_profile_v9');
       if (saved) return JSON.parse(saved);
       return initialProfile;
     } catch {
@@ -99,14 +101,20 @@ export default function App() {
   const handleSaveProfile = (updated: ProfileData) => {
     setProfile(updated);
     try {
-      localStorage.setItem('sahil_portfolio_profile_v8', JSON.stringify(updated));
+      localStorage.setItem('sahil_portfolio_profile_v9', JSON.stringify(updated));
     } catch (err) {
       console.error('Failed to save profile', err);
     }
   };
 
   return (
-    <div className="min-h-screen bg-zinc-200/50 dark:bg-zinc-950 text-zinc-800 dark:text-zinc-100 selection:bg-indigo-500/20 selection:text-indigo-600 dark:selection:bg-indigo-500/30 dark:selection:text-indigo-300 font-sans transition-colors duration-200">
+    <div className="relative min-h-screen bg-zinc-200/50 dark:bg-zinc-950 text-zinc-800 dark:text-zinc-100 selection:bg-indigo-500/20 selection:text-indigo-600 dark:selection:bg-indigo-500/30 dark:selection:text-indigo-300 font-sans transition-colors duration-200">
+      {/* Subtle Matrix Rain Background Animation */}
+      <MatrixBackground isDarkMode={isDarkMode} />
+
+      {/* Press/Touch-and-Hold Floating राम Particle Effect */}
+      <RamTouchEffect />
+
       {/* Navigation */}
       <Navbar
         profile={profile}
@@ -120,7 +128,7 @@ export default function App() {
       />
 
       {/* Main Sections */}
-      <main id="main-content">
+      <main id="main-content" className="relative">
         {/* Core Resume Flow: 100% Uninterrupted and Contiguous */}
         <Hero
           profile={profile}
@@ -158,7 +166,9 @@ export default function App() {
       </main>
 
       {/* Footer */}
-      <Footer profile={profile} />
+      <div className="relative">
+        <Footer profile={profile} />
+      </div>
 
       {/* Subtle Scroll to Top Button */}
       <ScrollToTop />

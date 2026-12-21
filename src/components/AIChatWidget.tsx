@@ -42,7 +42,7 @@ export function AIChatWidget({ profile }: AIChatWidgetProps) {
     {
       id: 'welcome-msg',
       role: 'assistant',
-      content: `Hello! I'm **Sahil's AI Portfolio Assistant**. Ask me anything about Sahil's background as a **Security Architect**, his professional qualifications, enterprise networking projects, or VAPT skills!`,
+      content: `Hello! I'm **Sahil's AI Portfolio Assistant**. Ask me anything about Sahil's background as a **Security Analyst**, his professional qualifications, enterprise networking projects, or VAPT skills!`,
       timestamp: new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' }),
     },
   ]);
@@ -134,7 +134,7 @@ export function AIChatWidget({ profile }: AIChatWidgetProps) {
       const fallbackMsg: Message = {
         id: `error-${Date.now()}`,
         role: 'assistant',
-        content: `⚠️ **Notice:** Unable to connect to the AI model right now (${error.message || 'Network error'}).\n\nHere is a quick summary:\n- **Role:** Security Architect at Crescent Technologies\n- **Specializations:** VAPT, Zero Trust Architecture, API Security & Network Defense\n- **Contact:** [${profile.email}](mailto:${profile.email}) | +91 8652671098`,
+        content: `⚠️ **Notice:** Unable to connect to the AI model right now (${error.message || 'Network error'}).\n\nHere is a quick summary:\n- **Role:** Security Analyst at Crescent Technologies\n- **Specializations:** VAPT, Zero Trust Architecture, API Security & Network Defense\n- **Contact:** [${profile.email}](mailto:${profile.email}) | +91 8652671098`,
         timestamp: new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' }),
       };
       setMessages((prev) => [...prev, fallbackMsg]);

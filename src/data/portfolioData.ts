@@ -2,13 +2,13 @@ import { ProfileData, Project, Experience, SkillCategory, Certification, Educati
 
 export const initialProfile: ProfileData = {
   name: 'Sahil Sandeep Mahadik',
-  title: 'Security Architect & Network Specialist',
-  subtitle: 'Security Architect at Crescent Technologies and creator of the open-source Contextual Threat Modeler, specializing in enterprise network defense, Zero Trust, VAPT, and code-grounded threat modeling.',
-  bio: 'Security Architect at Crescent Technologies and creator of Contextual Threat Modeler—the first open-source AI threat modeling tool with code grounding. Seasoned IT professional with expertise in Zero Trust architecture, enterprise routing & switching, network defense, API security, OWASP Top 10, and Vulnerability Assessment & Penetration Testing (VAPT). Passionate about SOC operations, proactive threat detection, and open-source cybersecurity research.',
+  title: 'Security Analyst',
+  subtitle: 'Security Analyst at Crescent Technologies and creator of the open-source Contextual Threat Modeler, specializing in enterprise network defense, Zero Trust, VAPT, and code-grounded threat modeling.',
+  bio: 'Security Analyst at Crescent Technologies and creator of Contextual Threat Modeler—the first open-source AI threat modeling tool with code grounding. Seasoned IT professional with expertise in Zero Trust architecture, enterprise routing & switching, network defense, API security, OWASP Top 10, and Vulnerability Assessment & Penetration Testing (VAPT). Passionate about SOC operations, proactive threat detection, and open-source cybersecurity research.',
   location: 'Mumbai, India',
   phone: '+91 8652671098',
   dob: '31st DEC 2001',
-  availability: 'Security Architect • Open to technical discussions & collaboration',
+  availability: 'Security Analyst • Open to technical discussions & collaboration',
   email: 'mahadiksahil17@gmail.com',
   avatarUrl: '/assets/sahil-mahadik.svg',
   socialLinks: {
@@ -17,7 +17,7 @@ export const initialProfile: ProfileData = {
     email: 'mahadiksahil17@gmail.com',
   },
   metrics: [
-    { label: 'Current Role', value: 'Security Architect', subtext: 'Crescent Technologies' },
+    { label: 'Current Role', value: 'Security Analyst', subtext: 'Crescent Technologies' },
     { label: 'Open Source', value: 'AI Threat Modeler', subtext: 'Creator of CTM on GitHub' },
     { label: 'Certifications', value: '3', subtext: 'CEHv13 • CAPIJ • CyberSec v5.0' },
     { label: 'Academic Merit', value: '91.29%', subtext: 'Diploma in Electronics & Telecom' },
@@ -163,7 +163,7 @@ export const initialProjects: Project[] = [
 export const initialExperiences: Experience[] = [
   {
     id: 'exp-crescent-technologies',
-    role: 'Security Architect',
+    role: 'Security Analyst',
     company: 'Crescent Technologies',
     period: 'March 2026 — Current',
     location: 'Mumbai, India',

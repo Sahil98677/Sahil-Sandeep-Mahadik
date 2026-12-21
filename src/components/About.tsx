@@ -29,7 +29,7 @@ export const About: React.FC<AboutProps> = ({
   // Calculate dynamic reading time based on narrative and credentials (~200 wpm)
   const readingTimeMinutes = useMemo(() => {
     const narrativeText = `
-      I am a Security Architect at Crescent Technologies based in Mumbai, India, specializing in enterprise defense architecture, Zero Trust access frameworks, and Vulnerability Assessment & Penetration Testing (VAPT) across mission-critical API gateways and cloud assets.
+      I am a Security Analyst at Crescent Technologies based in Mumbai, India, specializing in enterprise defense architecture, Zero Trust access frameworks, and Vulnerability Assessment & Penetration Testing (VAPT) across mission-critical API gateways and cloud assets.
       Previously, as a Network Engineer at Allied Global Pvt. Ltd. (Nov 2024 – Feb 2026), I managed 24/7 telemetry and incident response using PRTG/MRTG and configured Huawei switches, VLANs, ACLs, and routing protocols (OSPF, EIGRP, RIP)—giving me deep architectural insight across physical networking and application security.
       ${certifications.map(c => `${c.name} ${c.issuer}`).join(' ')}
       ${education.map(e => `${e.degree} ${e.institution}`).join(' ')}
@@ -56,7 +56,7 @@ export const About: React.FC<AboutProps> = ({
 
           <div className="w-full space-y-2.5 text-zinc-600 dark:text-zinc-300 text-sm sm:text-base leading-relaxed">
             <p>
-              I am a <span className="font-semibold text-zinc-900 dark:text-zinc-100">Security Architect at Crescent Technologies</span> based in Mumbai, India, specializing in enterprise defense architecture, Zero Trust access frameworks, and Vulnerability Assessment & Penetration Testing (VAPT) across mission-critical API gateways and cloud assets.
+              I am a <span className="font-semibold text-zinc-900 dark:text-zinc-100">Security Analyst at Crescent Technologies</span> based in Mumbai, India, specializing in enterprise defense architecture, Zero Trust access frameworks, and Vulnerability Assessment & Penetration Testing (VAPT) across mission-critical API gateways and cloud assets.
             </p>
             <p>
               Previously, as a <span className="font-semibold text-zinc-900 dark:text-zinc-100">Network Engineer at Allied Global Pvt. Ltd.</span> (Nov 2024 – Feb 2026), I managed 24/7 telemetry and incident response using PRTG/MRTG and configured Huawei switches, VLANs, ACLs, and routing protocols (OSPF, EIGRP, RIP)—giving me deep architectural insight across physical networking and application security.

@@ -13,6 +13,36 @@
   }
 }
 
+.ram-particle {
+  position: fixed;
+  z-index: 45;
+  pointer-events: none;
+  user-select: none;
+  -webkit-user-select: none;
+  color: #ea580c;
+  font-family: 'Noto Sans Devanagari', 'Kohinoor Devanagari', 'Mangal', sans-serif;
+  font-size: 25px;
+  font-weight: 600;
+  line-height: 1.5;
+  text-shadow: 0 0 12px rgba(234, 88, 12, 0.35);
+  transform: translate(-50%, -50%);
+}
+
+.dark .ram-particle {
+  color: #ff9933;
+  text-shadow: 0 0 12px rgba(255, 153, 51, 0.44);
+}
+
+html.ram-holding,
+html.ram-holding * {
+  user-select: none !important;
+  -webkit-user-select: none !important;
+}
+
+html.ram-holding {
+  -webkit-touch-callout: none;
+}
+
 /* ==========================================================================
    Media Print Stylesheet - Resume & Clean Physical Printing (Strict 1-Page Fit)
    ========================================================================== */
@@ -61,6 +91,11 @@
   #btn-toggle-terminal,
   #btn-edit-profile,
   #btn-mobile-menu,
+  #btn-toggle-matrix,
+  #ram-audio-controls,
+  #ram-yt-player-wrap,
+  #matrix-background,
+  .ram-particle,
   #hero-btn-copy-email,
   #hero-btn-terminal,
   form,

@@ -70,10 +70,10 @@ SAHIL SANDEEP MAHADIK
 • DOB - 31st DEC 2001
 
 SUMMARY
-Security Architect & IT Specialist with comprehensive experience in enterprise network monitoring, vulnerability assessment (VAPT), and incident triage. Proven track record deploying Zero Trust architectures, FortiGate & SonicWall firewalls, AI-driven SecOps (CyCraft), and continuous infrastructure health monitoring (PRTG/MRTG). Skilled in OWASP Top 10, API security testing, routing protocols (OSPF, EIGRP), and SOC operations.
+Security Analyst with comprehensive experience in enterprise network monitoring, vulnerability assessment (VAPT), and incident triage. Proven track record deploying Zero Trust architectures, FortiGate & SonicWall firewalls, AI-driven SecOps (CyCraft), and continuous infrastructure health monitoring (PRTG/MRTG). Skilled in OWASP Top 10, API security testing, routing protocols (OSPF, EIGRP), and SOC operations.
 
 PROFESSIONAL EXPERIENCE
-Security Architect, Crescent Technologies, Mumbai, India (March 2026 – Current)
+Security Analyst, Crescent Technologies, Mumbai, India (March 2026 – Current)
 - Enforced Zero Trust network access models, micro-segmentation, and enterprise perimeter defenses.
 - Conducted Vulnerability Assessment & Penetration Testing (VAPT) across API gateways and web assets against OWASP Top 10 using Burp Suite, Nuclei, and Nessus.
 - Configured and hardened next-generation firewalls including FortiGate and SonicWall with granular traffic inspection policies.
@@ -327,7 +327,7 @@ Cybersecurity Program v5.0 - Credential ID TN47717
                   <span>PROFESSIONAL SUMMARY</span>
                 </h2>
                 <p className="text-xs text-zinc-700 dark:text-zinc-300 leading-relaxed print:text-[8pt] print:leading-snug print:text-zinc-800">
-                  Security Architect & IT Specialist with comprehensive experience in enterprise network monitoring, vulnerability assessment (VAPT), and incident triage. Proven track record deploying Zero Trust architectures, FortiGate & SonicWall firewalls, AI-driven SecOps (CyCraft), and continuous infrastructure health monitoring (PRTG/MRTG). Skilled in OWASP Top 10, API security testing, routing protocols (OSPF, EIGRP), and SOC operations.
+                  Security Analyst with comprehensive experience in enterprise network monitoring, vulnerability assessment (VAPT), and incident triage. Proven track record deploying Zero Trust architectures, FortiGate & SonicWall firewalls, AI-driven SecOps (CyCraft), and continuous infrastructure health monitoring (PRTG/MRTG). Skilled in OWASP Top 10, API security testing, routing protocols (OSPF, EIGRP), and SOC operations.
                 </p>
               </div>
 
@@ -343,7 +343,7 @@ Cybersecurity Program v5.0 - Credential ID TN47717
                   <div className="space-y-1">
                     <div className="flex flex-col sm:flex-row sm:items-baseline justify-between gap-0.5">
                       <h3 className="text-xs font-bold text-zinc-900 dark:text-zinc-100 print:text-[8.5pt] print:text-black">
-                        Security Architect, <span className="font-semibold text-zinc-800 dark:text-zinc-200">Crescent Technologies</span> <span className="text-zinc-500 font-normal">— Mumbai, India</span>
+                        Security Analyst, <span className="font-semibold text-zinc-800 dark:text-zinc-200">Crescent Technologies</span> <span className="text-zinc-500 font-normal">— Mumbai, India</span>
                       </h3>
                       <span className="text-[11px] font-mono text-zinc-600 dark:text-zinc-400 font-medium print:text-[7.5pt]">
                         March 2026 – Present

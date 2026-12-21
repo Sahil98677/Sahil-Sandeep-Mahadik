@@ -102,7 +102,7 @@ export const MiniCTFSandbox: React.FC = () => {
   };
 
   const handleCopyInterviewInvite = () => {
-    const text = `Hi Sahil, I completed your ethical hacking portfolio CTF challenge ("Hack Sahil's Vault")! I'd love to connect with you regarding a Security Architect / VAPT opportunity. Let's schedule a chat: mahadiksahil17@gmail.com`;
+    const text = `Hi Sahil, I completed your ethical hacking portfolio CTF challenge ("Hack Sahil's Vault")! I'd love to connect with you regarding a Security Analyst / VAPT opportunity. Let's schedule a chat: mahadiksahil17@gmail.com`;
     navigator.clipboard.writeText(text);
     setCopiedInvite(true);
     setTimeout(() => setCopiedInvite(false), 2500);
@@ -403,7 +403,7 @@ export const MiniCTFSandbox: React.FC = () => {
                 </div>
                 <div className="flex justify-between text-zinc-400">
                   <span>Credentials:</span>
-                  <span className="text-emerald-400 font-semibold">Security Architect • Network Specialist</span>
+                  <span className="text-emerald-400 font-semibold">Security Analyst</span>
                 </div>
                 <div className="flex justify-between text-zinc-400">
                   <span>Direct Priority Email:</span>

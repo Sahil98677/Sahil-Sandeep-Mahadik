@@ -192,7 +192,7 @@ export const CryptoWorkbench: React.FC = () => {
 
   // Security Headers configurations
   const HEADER_SNIPPETS = {
-    fintech: `# Enterprise Banking & FinTech Hardened Headers (Sahil Mahadik - Security Architect)
+    fintech: `# Enterprise Banking & FinTech Hardened Headers (Sahil Mahadik - Security Analyst)
 add_header Strict-Transport-Security "max-age=63072000; includeSubDomains; preload" always;
 add_header Content-Security-Policy "default-src 'self'; script-src 'self' 'nonce-$cspNonce'; object-src 'none'; base-uri 'self'; frame-ancestors 'none'; form-action 'self';" always;
 add_header X-Frame-Options "DENY" always;

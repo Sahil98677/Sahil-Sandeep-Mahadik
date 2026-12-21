@@ -39,7 +39,7 @@ export const Hero: React.FC<HeroProps> = ({ profile, onOpenResume }) => {
         <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-zinc-200/70 dark:bg-zinc-900 border border-zinc-300/80 dark:border-zinc-800 text-xs font-medium text-zinc-800 dark:text-zinc-300 mb-4 shadow-2xs">
           <img src="/assets/hacker-logo-v2.svg" alt="Cyber Emblem" className="w-3.5 h-3.5 object-contain" />
           <span className="w-1.5 h-1.5 rounded-full bg-emerald-500 animate-pulse" />
-          <span>Security Architect at Crescent Technologies</span>
+          <span>Security Analyst at Crescent Technologies</span>
         </div>
 
         {/* Name & Headline with Cyber Emblem */}

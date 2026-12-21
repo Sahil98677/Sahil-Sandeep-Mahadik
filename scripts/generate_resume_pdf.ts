@@ -82,7 +82,7 @@ async function generateResumePdf() {
 
   // --- SUMMARY ---
   drawSectionHeader('PROFESSIONAL SUMMARY');
-  const summary = 'Security Architect & IT Specialist with comprehensive experience in enterprise network monitoring, vulnerability assessment (VAPT), and incident triage. Proven track record deploying Zero Trust architectures, FortiGate & SonicWall firewalls, AI-driven SecOps (CyCraft), and continuous infrastructure health monitoring (PRTG/MRTG). Skilled in OWASP Top 10, API security testing, routing protocols (OSPF, EIGRP), and SOC operations.';
+  const summary = 'Security Analyst with comprehensive experience in enterprise network monitoring, vulnerability assessment (VAPT), and incident triage. Proven track record deploying Zero Trust architectures, FortiGate & SonicWall firewalls, AI-driven SecOps (CyCraft), and continuous infrastructure health monitoring (PRTG/MRTG). Skilled in OWASP Top 10, API security testing, routing protocols (OSPF, EIGRP), and SOC operations.';
   
   // Wrap summary text
   const wrapText = (text: string, maxWidth: number, font: any, size: number) => {
@@ -120,7 +120,7 @@ async function generateResumePdf() {
   drawSectionHeader('PROFESSIONAL EXPERIENCE');
 
   // Job 1: Crescent Technologies
-  page.drawText('Security Architect', {
+  page.drawText('Security Analyst', {
     x: left,
     y: y,
     size: 9.5,
@@ -129,7 +129,7 @@ async function generateResumePdf() {
   });
   const co1 = 'Crescent Technologies — Mumbai, India';
   page.drawText(co1, {
-    x: left + fontBold.widthOfTextAtSize('Security Architect', 9.5) + 6,
+    x: left + fontBold.widthOfTextAtSize('Security Analyst', 9.5) + 6,
     y: y,
     size: 9,
     font: fontRegular,
