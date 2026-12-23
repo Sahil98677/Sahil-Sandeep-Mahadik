@@ -13,6 +13,7 @@ import {
   ShieldAlert
 } from 'lucide-react';
 import { ProfileData } from '../types';
+import { PageView } from './PageShell';
 
 interface NavbarProps {
   profile: ProfileData;
@@ -22,7 +23,8 @@ interface NavbarProps {
   onOpenEditProfile: () => void;
   onOpenTerminal: () => void;
   onOpenSecurityLab?: () => void;
-  activeSection: string;
+  currentView: PageView;
+  onNavigatePage: (page: PageView) => void;
 }
 
 export const Navbar: React.FC<NavbarProps> = ({
@@ -33,7 +35,8 @@ export const Navbar: React.FC<NavbarProps> = ({
   onOpenEditProfile,
   onOpenTerminal,
   onOpenSecurityLab,
-  activeSection,
+  currentView,
+  onNavigatePage,
 }) => {
   const [isScrolled, setIsScrolled] = useState(false);
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
@@ -51,27 +54,19 @@ export const Navbar: React.FC<NavbarProps> = ({
     return () => window.removeEventListener('scroll', handleScroll);
   }, []);
 
-  const navItems = [
-    { label: 'About', href: '#about' },
-    { label: 'Experience', href: '#experience' },
-    { label: 'Projects', href: '#projects' },
-    { label: 'Connections', href: '#partners' },
-    { label: 'Contact', href: '#contact' },
+  const navItems: { id: PageView; label: string; href: string }[] = [
+    { id: 'about', label: 'About', href: '/about' },
+    { id: 'experience', label: 'Experience', href: '/experience' },
+    { id: 'projects', label: 'Projects', href: '/projects' },
+    { id: 'connections', label: 'Connections', href: '/connections' },
+    { id: 'contact', label: 'Contact', href: '/contact' },
+    { id: 'tools', label: 'Tools', href: '/tools' },
   ];
 
-  const scrollToSection = (e: React.MouseEvent<HTMLAnchorElement>, href: string) => {
+  const handleNavClick = (e: React.MouseEvent<HTMLAnchorElement>, page: PageView) => {
     e.preventDefault();
     setMobileMenuOpen(false);
-    const element = document.querySelector(href);
-    if (element) {
-      const topOffset = 80;
-      const elementPosition = element.getBoundingClientRect().top;
-      const offsetPosition = elementPosition + window.pageYOffset - topOffset;
-      window.scrollTo({
-        top: offsetPosition,
-        behavior: 'smooth',
-      });
-    }
+    onNavigatePage(page);
   };
 
   return (
@@ -86,8 +81,9 @@ export const Navbar: React.FC<NavbarProps> = ({
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 sm:h-18 flex items-center justify-between gap-4">
         {/* Brand / Logo */}
         <a
-          href="#"
+          href="/"
           id="nav-logo"
+          onClick={(e) => handleNavClick(e, 'home')}
           className="group flex items-center gap-3 text-zinc-900 dark:text-zinc-100 font-semibold tracking-tight hover:opacity-90 transition-opacity shrink-0"
         >
           <div className="w-9 h-9 rounded-xl overflow-hidden bg-zinc-900 border border-zinc-700/80 text-white flex items-center justify-center p-1.5 shadow-2xs group-hover:scale-105 transition-transform shrink-0">
@@ -109,15 +105,16 @@ export const Navbar: React.FC<NavbarProps> = ({
         {/* Desktop Navigation Links */}
         <nav className="hidden lg:flex items-center gap-1 bg-zinc-200/80 dark:bg-zinc-900/60 p-1 rounded-full border border-zinc-300/80 dark:border-zinc-800/60 backdrop-blur-md">
           {navItems.map((item) => {
-            const isActive = activeSection === item.href.substring(1);
+            const isActive = currentView === item.id;
             return (
               <a
-                key={item.label}
+                key={item.id}
                 href={item.href}
-                onClick={(e) => scrollToSection(e, item.href)}
-                className={`px-3.5 py-1.5 rounded-full text-xs transition-all ${
+                onClick={(e) => handleNavClick(e, item.id)}
+                aria-current={isActive ? 'page' : undefined}
+                className={`px-3.5 py-1.5 rounded-full text-xs transition-all whitespace-nowrap shrink-0 ${
                   isActive
-                    ? 'bg-zinc-900 text-zinc-50 dark:bg-zinc-800 dark:text-white shadow-xs font-semibold'
+                    ? 'bg-[#c2f970] text-[#101312] shadow-xs font-semibold'
                     : 'text-zinc-600 dark:text-zinc-400 hover:text-zinc-950 dark:hover:text-zinc-100 font-medium hover:bg-zinc-300/50 dark:hover:bg-zinc-800/40'
                 }`}
               >
@@ -209,16 +206,24 @@ export const Navbar: React.FC<NavbarProps> = ({
       {mobileMenuOpen && (
         <div className="md:hidden bg-white dark:bg-zinc-950 border-b border-zinc-200 dark:border-zinc-800 px-4 pt-2 pb-6 space-y-3 animate-in slide-in-from-top-2 duration-200">
           <div className="grid grid-cols-2 gap-2 pt-2">
-            {navItems.map((item) => (
-              <a
-                key={item.label}
-                href={item.href}
-                onClick={(e) => scrollToSection(e, item.href)}
-                className="px-3 py-2 rounded-lg text-sm font-medium text-zinc-700 dark:text-zinc-300 hover:bg-zinc-100 dark:hover:bg-zinc-900"
-              >
-                {item.label}
-              </a>
-            ))}
+            {navItems.map((item) => {
+              const isActive = currentView === item.id;
+              return (
+                <a
+                  key={item.id}
+                  href={item.href}
+                  onClick={(e) => handleNavClick(e, item.id)}
+                  aria-current={isActive ? 'page' : undefined}
+                  className={`px-3 py-2 rounded-lg text-sm font-medium transition-colors ${
+                    isActive
+                      ? 'bg-[#c2f970] text-[#101312] font-semibold'
+                      : 'text-zinc-700 dark:text-zinc-300 hover:bg-zinc-100 dark:hover:bg-zinc-900'
+                  }`}
+                >
+                  {item.label}
+                </a>
+              );
+            })}
           </div>
 
           <div className="pt-3 border-t border-zinc-200 dark:border-zinc-800 flex flex-col gap-2">
@@ -266,8 +271,8 @@ export const Navbar: React.FC<NavbarProps> = ({
               <span>View Resume / CV</span>
             </button>
             <a
-              href="#contact"
-              onClick={(e) => scrollToSection(e, '#contact')}
+              href="/contact"
+              onClick={(e) => handleNavClick(e, 'contact')}
               className="w-full py-2 px-3 text-sm text-center font-medium text-white bg-zinc-900 dark:bg-zinc-100 dark:text-zinc-900 rounded-lg flex items-center justify-center gap-2 shadow-xs"
             >
               <Send className="w-4 h-4" />

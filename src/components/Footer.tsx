@@ -16,9 +16,9 @@ export const Footer: React.FC<FooterProps> = ({ profile }) => {
   };
 
   return (
-    <footer className="py-8 md:py-10 bg-zinc-200/40 dark:bg-zinc-950/50 text-zinc-600 dark:text-zinc-400">
+    <footer className="py-4 md:py-5 bg-zinc-200/40 dark:bg-zinc-950/50 text-zinc-600 dark:text-zinc-400">
       <FadeInSection className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8" delay={20} direction="up" distance={16}>
-        <div className="flex flex-col md:flex-row items-center justify-between gap-4 pb-5 border-b border-zinc-300/80 dark:border-zinc-800/80">
+        <div className="flex flex-col md:flex-row items-center justify-between gap-3 pb-3.5 border-b border-zinc-300/80 dark:border-zinc-800/80">
           {/* Brand & Tagline */}
           <div className="flex flex-col items-center md:items-start text-center md:text-left">
             <span className="text-base font-bold text-zinc-900 dark:text-zinc-100">
@@ -74,7 +74,7 @@ export const Footer: React.FC<FooterProps> = ({ profile }) => {
         </div>
 
         {/* Bottom copyright line */}
-        <div className="pt-4 flex flex-col sm:flex-row items-center justify-between gap-2 text-xs text-zinc-400 dark:text-zinc-500">
+        <div className="pt-3 flex flex-col sm:flex-row items-center justify-between gap-2 text-xs text-zinc-400 dark:text-zinc-500">
           <div>
             © {new Date().getFullYear()} {profile.name}. All rights reserved.
           </div>

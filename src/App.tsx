@@ -13,7 +13,8 @@ import { EditProfileModal } from './components/EditProfileModal';
 import { TerminalMode } from './components/TerminalMode';
 import { AIChatWidget } from './components/AIChatWidget';
 import { SecurityLabModal, SecurityLabTab } from './components/security-lab/SecurityLabModal';
-import { SecurityLabBanner } from './components/security-lab/SecurityLabBanner';
+import { ToolsPage } from './components/ToolsPage';
+import { PageShell, PageView } from './components/PageShell';
 import { MatrixBackground } from './components/MatrixBackground';
 import { RamTouchEffect } from './components/RamTouchEffect';
 import { 
@@ -26,6 +27,31 @@ import {
   initialSecurityPartners
 } from './data/portfolioData';
 import { ProfileData } from './types';
+
+const PAGE_PATHS: Record<PageView, string> = {
+  home: '/',
+  about: '/about',
+  experience: '/experience',
+  projects: '/projects',
+  connections: '/connections',
+  contact: '/contact',
+  tools: '/tools',
+};
+
+function getInitialView(): PageView {
+  if (typeof window === 'undefined') return 'home';
+  const path = window.location.pathname.replace(/\/+$/, '').toLowerCase();
+  const hash = window.location.hash.replace(/^#\/?/, '').toLowerCase();
+  const candidate = path.replace(/^\//, '') || hash;
+
+  if (candidate === 'about') return 'about';
+  if (candidate === 'experience') return 'experience';
+  if (candidate === 'projects') return 'projects';
+  if (candidate === 'connections' || candidate === 'partners') return 'connections';
+  if (candidate === 'contact') return 'contact';
+  if (candidate === 'tools') return 'tools';
+  return 'home';
+}
 
 export default function App() {
   // Theme state - defaults to sleek dark mode
@@ -46,13 +72,15 @@ export default function App() {
     }
   });
 
+  // Page view state ('home' or any dedicated section page)
+  const [currentView, setCurrentView] = useState<PageView>(getInitialView);
+
   // Modals state
   const [resumeOpen, setResumeOpen] = useState<boolean>(false);
   const [editProfileOpen, setEditProfileOpen] = useState<boolean>(false);
   const [terminalOpen, setTerminalOpen] = useState<boolean>(false);
   const [securityLabOpen, setSecurityLabOpen] = useState<boolean>(false);
   const [securityLabDefaultTab, setSecurityLabDefaultTab] = useState<SecurityLabTab>('api-playground');
-  const [activeSection, setActiveSection] = useState<string>('hero');
 
   // Sync theme to document element
   useEffect(() => {
@@ -65,27 +93,27 @@ export default function App() {
     }
   }, [isDarkMode]);
 
-  // Track active section for navigation highlighting
+  // Sync view with browser back/forward navigation
   useEffect(() => {
-    const sectionIds = ['hero', 'about', 'experience', 'projects', 'partners', 'contact'];
-    const handleScroll = () => {
-      const scrollY = window.scrollY;
-      for (const id of sectionIds) {
-        const el = document.getElementById(id);
-        if (el) {
-          const top = el.offsetTop - 120;
-          const height = el.offsetHeight;
-          if (scrollY >= top && scrollY < top + height) {
-            setActiveSection(id);
-            break;
-          }
-        }
-      }
+    const handlePopState = () => {
+      setCurrentView(getInitialView());
     };
-
-    window.addEventListener('scroll', handleScroll, { passive: true });
-    return () => window.removeEventListener('scroll', handleScroll);
+    window.addEventListener('popstate', handlePopState);
+    window.addEventListener('hashchange', handlePopState);
+    return () => {
+      window.removeEventListener('popstate', handlePopState);
+      window.removeEventListener('hashchange', handlePopState);
+    };
   }, []);
+
+  const handleNavigatePage = (page: PageView) => {
+    setCurrentView(page);
+    const targetPath = PAGE_PATHS[page];
+    if (window.location.pathname !== targetPath || window.location.hash) {
+      window.history.pushState({ view: page }, '', targetPath);
+    }
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  };
 
   const handleToggleTheme = () => {
     setIsDarkMode((prev) => !prev);
@@ -124,45 +152,68 @@ export default function App() {
         onOpenEditProfile={() => setEditProfileOpen(true)}
         onOpenTerminal={() => setTerminalOpen(true)}
         onOpenSecurityLab={() => handleOpenSecurityLab()}
-        activeSection={activeSection}
+        currentView={currentView}
+        onNavigatePage={handleNavigatePage}
       />
 
-      {/* Main Sections */}
+      {/* Main Content (Dedicated Page Per Section) */}
       <main id="main-content" className="relative">
-        {/* Core Resume Flow: 100% Uninterrupted and Contiguous */}
-        <Hero
-          profile={profile}
-          onOpenResume={() => setResumeOpen(true)}
-          onOpenTerminal={() => setTerminalOpen(true)}
-          onOpenEditProfile={() => setEditProfileOpen(true)}
-          onOpenSecurityLab={() => handleOpenSecurityLab()}
-        />
+        {currentView === 'tools' && (
+          <ToolsPage
+            onNavigate={handleNavigatePage}
+            onOpenSecurityLab={handleOpenSecurityLab}
+            onOpenTerminal={() => setTerminalOpen(true)}
+          />
+        )}
 
-        <About
-          profile={profile}
-          certifications={initialCertifications}
-          education={initialEducation}
-          onOpenResume={() => setResumeOpen(true)}
-        />
+        {currentView === 'about' && (
+          <PageShell label="About" onNavigate={handleNavigatePage}>
+            <About
+              profile={profile}
+              certifications={initialCertifications}
+              education={initialEducation}
+              onOpenResume={() => setResumeOpen(true)}
+            />
+          </PageShell>
+        )}
 
-        <Experience
-          experiences={initialExperiences}
-        />
+        {currentView === 'experience' && (
+          <PageShell label="Experience" onNavigate={handleNavigatePage}>
+            <Experience experiences={initialExperiences} />
+          </PageShell>
+        )}
 
-        <Projects
-          projects={initialProjects}
-        />
+        {currentView === 'projects' && (
+          <PageShell label="Projects" onNavigate={handleNavigatePage}>
+            <Projects projects={initialProjects} />
+          </PageShell>
+        )}
 
-        <Partners
-          partners={initialSecurityPartners}
-        />
+        {currentView === 'connections' && (
+          <PageShell label="Connections" onNavigate={handleNavigatePage}>
+            <Partners
+              partners={initialSecurityPartners}
+              onContactClick={() => handleNavigatePage('contact')}
+            />
+          </PageShell>
+        )}
 
-        <Contact
-          profile={profile}
-        />
+        {currentView === 'contact' && (
+          <PageShell label="Contact" onNavigate={handleNavigatePage} showConnectLink={false}>
+            <Contact profile={profile} />
+          </PageShell>
+        )}
 
-        {/* Dedicated Interactive Security Lab Launchpad */}
-        <SecurityLabBanner onOpenLab={handleOpenSecurityLab} />
+        {currentView === 'home' && (
+          <Hero
+            profile={profile}
+            onOpenResume={() => setResumeOpen(true)}
+            onOpenTerminal={() => setTerminalOpen(true)}
+            onOpenEditProfile={() => setEditProfileOpen(true)}
+            onOpenSecurityLab={() => handleOpenSecurityLab()}
+            onNavigatePage={handleNavigatePage}
+          />
+        )}
       </main>
 
       {/* Footer */}

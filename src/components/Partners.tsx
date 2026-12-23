@@ -13,14 +13,19 @@ import { FadeInSection } from './FadeInSection';
 
 interface PartnersProps {
   partners: SecurityPartner[];
+  onContactClick?: () => void;
 }
 
 type PartnerFilter = 'All' | 'Autonomous AI SecOps' | 'Privileged Access (PAM)';
 
-export const Partners: React.FC<PartnersProps> = ({ partners }) => {
+export const Partners: React.FC<PartnersProps> = ({ partners, onContactClick }) => {
   const [activeFilter, setActiveFilter] = useState<PartnerFilter>('All');
 
-  const scrollToContact = (companyName: string) => {
+  const scrollToContact = (_companyName: string) => {
+    if (onContactClick) {
+      onContactClick();
+      return;
+    }
     const contactElem = document.getElementById('contact');
     if (contactElem) {
       contactElem.scrollIntoView({ behavior: 'smooth' });

@@ -8,6 +8,7 @@ import {
   Lock, 
   Terminal, 
   ExternalLink,
+  Github,
   Sparkles
 } from 'lucide-react';
 import { SecurityLabTab } from './SecurityLabModal';
@@ -62,7 +63,7 @@ export const SecurityLabBanner: React.FC<SecurityLabBannerProps> = ({ onOpenLab 
   ];
 
   return (
-    <div className="py-12 bg-gradient-to-b from-transparent to-zinc-200/50 dark:to-zinc-950/80">
+    <section id="tools" className="py-12 scroll-mt-20 bg-gradient-to-b from-transparent to-zinc-200/50 dark:to-zinc-950/80">
       <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
         <div 
           className="relative overflow-hidden rounded-3xl bg-zinc-900 border border-zinc-800 p-6 sm:p-8 md:p-10 shadow-2xl text-white transition-all duration-200 hover:border-zinc-700/90"
@@ -119,8 +120,41 @@ export const SecurityLabBanner: React.FC<SecurityLabBannerProps> = ({ onOpenLab 
               </button>
             </div>
           </div>
+
+          {/* Featured Open-Source Tool: Contextual Threat Modeler */}
+          <div className="relative z-10 mt-6 pt-6 border-t border-zinc-800/90 flex flex-col md:flex-row md:items-center justify-between gap-4">
+            <div className="flex items-start gap-3.5 max-w-2xl">
+              <div className="p-2.5 rounded-xl bg-indigo-500/15 border border-indigo-500/30 text-indigo-400 shrink-0 mt-0.5">
+                <Github className="w-5 h-5" />
+              </div>
+              <div>
+                <div className="flex flex-wrap items-center gap-2 mb-1">
+                  <span className="text-[10px] font-mono uppercase tracking-wider px-2 py-0.5 rounded bg-indigo-500/15 border border-indigo-500/30 text-indigo-300 font-semibold">
+                    Open-Source Tool
+                  </span>
+                  <h4 className="text-sm sm:text-base font-bold text-white">
+                    Contextual Threat Modeler (CTM)
+                  </h4>
+                </div>
+                <p className="text-xs text-zinc-400 leading-relaxed">
+                  Analyze GitHub repos or ZIP archives to generate code-grounded STRIDE threat models, Data Flow Diagrams (DFDs), and risk registries verified down to exact source files and line numbers.
+                </p>
+              </div>
+            </div>
+
+            <a
+              href="https://github.com/Sahil98677/Contextual-Threat-Modeler"
+              target="_blank"
+              rel="noreferrer"
+              className="shrink-0 inline-flex items-center justify-center gap-2 px-5 py-2.5 rounded-xl bg-indigo-600 hover:bg-indigo-500 text-white text-xs sm:text-sm font-semibold transition-all duration-200 hover:scale-103 shadow-lg shadow-indigo-600/20"
+            >
+              <Github className="w-4 h-4" />
+              <span>View on GitHub</span>
+              <ExternalLink className="w-3.5 h-3.5" />
+            </a>
+          </div>
         </div>
       </div>
-    </div>
+    </section>
   );
 };

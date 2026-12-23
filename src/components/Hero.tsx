@@ -8,9 +8,11 @@ import {
   Mail, 
   Phone,
   MapPin,
+  ArrowUpRight,
 } from 'lucide-react';
 import { ProfileData } from '../types';
 import { FadeInSection } from './FadeInSection';
+import { PageView } from './PageShell';
 
 interface HeroProps {
   profile: ProfileData;
@@ -18,9 +20,10 @@ interface HeroProps {
   onOpenTerminal?: () => void;
   onOpenEditProfile?: () => void;
   onOpenSecurityLab?: () => void;
+  onNavigatePage?: (page: PageView) => void;
 }
 
-export const Hero: React.FC<HeroProps> = ({ profile, onOpenResume }) => {
+export const Hero: React.FC<HeroProps> = ({ profile, onOpenResume, onNavigatePage }) => {
   const [copied, setCopied] = useState(false);
 
   const copyEmail = () => {
@@ -149,6 +152,42 @@ export const Hero: React.FC<HeroProps> = ({ profile, onOpenResume }) => {
             </a>
           )}
         </div>
+
+        {/* Dedicated Page Directory */}
+        {onNavigatePage && (
+          <div className="mt-12 pt-8 border-t border-zinc-300/70 dark:border-zinc-800/80 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3.5">
+            {(
+              [
+                { id: 'about', label: 'About', num: '01', desc: 'Background, certifications & education' },
+                { id: 'experience', label: 'Experience', num: '02', desc: 'Roles at Crescent Technologies & Allied Global' },
+                { id: 'projects', label: 'Projects', num: '03', desc: 'Security audits, threat modeling & automation' },
+                { id: 'connections', label: 'Connections', num: '04', desc: 'Enterprise security networks & solutions' },
+                { id: 'contact', label: 'Contact', num: '05', desc: 'Get in touch for collaborations & roles' },
+                { id: 'tools', label: 'Tools', num: '06', desc: 'CTM, interactive labs & security utilities' },
+              ] as { id: PageView; label: string; num: string; desc: string }[]
+            ).map((item) => (
+              <button
+                key={item.id}
+                type="button"
+                onClick={() => onNavigatePage(item.id)}
+                className="group text-left p-4 rounded-xl border border-zinc-300/80 dark:border-[#2c322d] bg-white/75 dark:bg-[#171b19]/85 hover:border-zinc-400 dark:hover:border-[#c2f970]/60 transition-all duration-200 cursor-pointer flex flex-col gap-1.5"
+              >
+                <div className="w-full flex items-center justify-between gap-2">
+                  <span className="font-mono text-[11px] tabular-nums text-emerald-700 dark:text-[#c2f970]">
+                    {item.num}
+                  </span>
+                  <ArrowUpRight className="w-4 h-4 text-zinc-400 dark:text-zinc-500 group-hover:text-emerald-700 dark:group-hover:text-[#c2f970] transition-transform duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
+                </div>
+                <span className="text-base font-bold text-zinc-900 dark:text-[#edf0e9]">
+                  {item.label}
+                </span>
+                <span className="text-xs text-zinc-600 dark:text-[#a0a89f] leading-relaxed">
+                  {item.desc}
+                </span>
+              </button>
+            ))}
+          </div>
+        )}
       </FadeInSection>
     </section>
   );
