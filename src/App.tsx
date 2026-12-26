@@ -106,12 +106,36 @@ export default function App() {
     };
   }, []);
 
+  const scrollToAbout = () => {
+    requestAnimationFrame(() => {
+      const aboutEl = document.getElementById('about');
+      if (aboutEl) {
+        const topOffset = 72;
+        const top = aboutEl.getBoundingClientRect().top + window.scrollY - topOffset;
+        window.scrollTo({ top, behavior: 'smooth' });
+      }
+    });
+  };
+
+  useEffect(() => {
+    if (currentView === 'about') {
+      scrollToAbout();
+    }
+  }, [currentView]);
+
   const handleNavigatePage = (page: PageView) => {
-    setCurrentView(page);
     const targetPath = PAGE_PATHS[page];
     if (window.location.pathname !== targetPath || window.location.hash) {
       window.history.pushState({ view: page }, '', targetPath);
     }
+
+    if (page === 'about') {
+      setCurrentView('about');
+      scrollToAbout();
+      return;
+    }
+
+    setCurrentView(page);
     window.scrollTo({ top: 0, behavior: 'smooth' });
   };
 
@@ -166,15 +190,22 @@ export default function App() {
           />
         )}
 
-        {currentView === 'about' && (
-          <PageShell label="About" onNavigate={handleNavigatePage}>
+        {(currentView === 'home' || currentView === 'about') && (
+          <>
+            <Hero
+              profile={profile}
+              onOpenResume={() => setResumeOpen(true)}
+              onOpenTerminal={() => setTerminalOpen(true)}
+              onOpenEditProfile={() => setEditProfileOpen(true)}
+              onOpenSecurityLab={() => handleOpenSecurityLab()}
+            />
             <About
               profile={profile}
               certifications={initialCertifications}
               education={initialEducation}
               onOpenResume={() => setResumeOpen(true)}
             />
-          </PageShell>
+          </>
         )}
 
         {currentView === 'experience' && (
@@ -202,17 +233,6 @@ export default function App() {
           <PageShell label="Contact" onNavigate={handleNavigatePage} showConnectLink={false}>
             <Contact profile={profile} />
           </PageShell>
-        )}
-
-        {currentView === 'home' && (
-          <Hero
-            profile={profile}
-            onOpenResume={() => setResumeOpen(true)}
-            onOpenTerminal={() => setTerminalOpen(true)}
-            onOpenEditProfile={() => setEditProfileOpen(true)}
-            onOpenSecurityLab={() => handleOpenSecurityLab()}
-            onNavigatePage={handleNavigatePage}
-          />
         )}
       </main>
 

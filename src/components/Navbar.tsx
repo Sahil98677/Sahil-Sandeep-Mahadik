@@ -58,9 +58,9 @@ export const Navbar: React.FC<NavbarProps> = ({
     { id: 'about', label: 'About', href: '/about' },
     { id: 'experience', label: 'Experience', href: '/experience' },
     { id: 'projects', label: 'Projects', href: '/projects' },
+    { id: 'tools', label: 'Tools', href: '/tools' },
     { id: 'connections', label: 'Connections', href: '/connections' },
     { id: 'contact', label: 'Contact', href: '/contact' },
-    { id: 'tools', label: 'Tools', href: '/tools' },
   ];
 
   const handleNavClick = (e: React.MouseEvent<HTMLAnchorElement>, page: PageView) => {
